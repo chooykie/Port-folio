@@ -9,6 +9,7 @@ Ein interaktives Pixel-/Arcade-Portfolio für Bewerbungen im Bereich Mediendesig
 - persistente Auswahl per `localStorage`
 - scrollgesteuerte Weltraum-Roadmap
 - klickbare Planetensprites mit Detail-Logs
+- finales Nebula-Planetenkapitel mit entschlüsselbarem, lokal gespeichertem Rätsel (Lösung: MUT)
 - interaktive Sterne mit Pixel-Explosion und Score-System
 - Portfolio-Missionen, Filter, Skills und Geheimobjekte
 - responsive Desktop- und Mobile-Darstellung

@@ -174,7 +174,7 @@ const journeyDetails = {
   digital: ['PLANET 02 · DIGITAL SKILLS', 'Web & Gestaltung', 'Praktische Erfahrungen mit TYPO3, WordPress, HTML, CSS, JavaScript, PHP und weiteren Web-Technologien. Beschreibe hier gern ein konkretes Projekt und was genau dein eigener Anteil war.'],
   apprenticeship: ['PLANET 03 · 2023–2025', 'Fachinformatikerin für Anwendungsentwicklung', 'Ausbildung bei einer Web-/Werbeagentur vom 01.12.2023 bis 12.05.2025. Nenne in deiner Bewerbung transparent, dass das Ausbildungsverhältnis vor dem regulären Abschluss endete.'],
   school: ['PLANET 04 · 2026–2027', '1BKFH Technische Physik', 'Aktuell besuchst du das Einjährige Berufskolleg zum Erwerb der Fachhochschulreife mit Schwerpunkt Technische Physik an der Steinbeis-Schule.'],
-  next: ['NEXT ORBIT', 'Duales Studium Mediendesign', 'Dein angestrebtes nächstes Kapitel: Gestaltung, digitale Medien und kreative Konzepte in einem dualen Studium weiterentwickeln.']
+  next: ['UNKNOWN SIGNAL · 05', 'Geheimes Kapitel', 'Ein noch unbekannter Abschnitt deiner Reise. Dieses Kapitel bleibt bewusst offen und wird erst durch das Entschlüsseln des Signals sichtbar.']
 };
 
 const riddleDialog = document.getElementById('riddleDialog');
@@ -186,6 +186,8 @@ function openNextOrbit() {
   const orbitUnlocked = storage.get('creativeQuestNextOrbit', false) === true;
   riddleUnlocked.hidden = !orbitUnlocked;
   riddleForm.hidden = orbitUnlocked;
+  document.getElementById('riddleTitle').innerHTML = orbitUnlocked ? 'SECRET <span class="gradient-text">ORBIT.</span>' : '𓂀 𓆣 𓇼 𓊖';
+  document.querySelector('.final-orbit .alien-glyphs').textContent = orbitUnlocked ? 'SECRET ORBIT' : '𓂀 𓆣 𓇼 𓊖';
   riddleFeedback.textContent = 'WAITING FOR INPUT...';
   riddleAnswer.value = '';
   riddleDialog.showModal();
@@ -202,6 +204,9 @@ riddleForm.addEventListener('submit', event => {
     storage.set('creativeQuestNextOrbit', true);
     riddleForm.hidden = true; riddleUnlocked.hidden = false;
     riddleFeedback.textContent = 'SIGNAL VERIFIED.';
+    document.getElementById('riddleTitle').innerHTML = 'SECRET <span class="gradient-text">ORBIT.</span>';
+    document.querySelector('.final-orbit .alien-glyphs').textContent = 'SECRET ORBIT';
+    document.querySelector('.final-orbit .checkpoint-card p').textContent = 'SIGNAL DECODED · ACCESS GRANTED';
     document.querySelector('.final-orbit').classList.add('reached', 'orbit-unlocked');
     award(25, 'NEXT ORBIT UNLOCKED!');
   } else { riddleFeedback.textContent = 'SIGNAL NOT RECOGNIZED. TRY AGAIN.'; riddleAnswer.focus(); }

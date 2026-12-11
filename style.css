@@ -39,3 +39,55 @@
 .riddle-dialog{width:min(620px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:clamp(24px,5vw,42px);color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#59316a55,transparent 52%),#0b1028;border:2px solid #b66cff99;box-shadow:0 0 0 6px #080b1a,0 0 50px #b66cff33}.riddle-dialog::backdrop{background:#03040ddd;backdrop-filter:blur(7px)}.riddle-dialog h2{font:clamp(22px,5vw,38px)/1.5 var(--pixel);margin:22px 0 12px}.riddle-intro{color:#c8c8e8;line-height:1.65}.riddle-terminal{display:grid;gap:15px;padding:22px 16px;margin:24px 0;text-align:center;border:1px dashed #9b7aff88;background:#080c20}.terminal-status,.terminal-hint,.riddle-form label,.riddle-feedback,.unlock-note{font:7px/1.8 var(--pixel);color:#aeb7d5}.riddle-code{font:clamp(23px,6vw,36px) var(--pixel);letter-spacing:.12em;color:#ff8cdb;text-shadow:3px 3px #55317b}.riddle-form label{display:block;margin-bottom:10px;color:var(--cyan)}.riddle-input-row{display:flex;gap:10px;align-items:stretch}.riddle-input-row input{min-width:0;flex:1;padding:14px 12px;color:#fff;background:#141a34;border:1px solid #9b7aff88;font:16px var(--terminal);letter-spacing:.12em}.riddle-input-row .start-button{margin:0;padding:12px;font-size:7px}.riddle-feedback{min-height:22px;margin:12px 0 0;color:var(--yellow)}.riddle-unlocked{margin-top:22px;padding:20px;text-align:center;border:1px solid #64f4e288;background:#102a31aa}.riddle-unlocked h3{font:10px/1.8 var(--pixel);color:var(--cyan)}.riddle-unlocked p{color:#d5e8e8;line-height:1.6}.unlock-icon{color:var(--yellow);font-size:32px}.unlock-note{color:var(--cyan)!important}
 @media(max-width:900px){.road-world.space-world{height:1900px}.checkpoint{width:46%;gap:10px}.checkpoint.cp1,.checkpoint.cp3,.checkpoint.cp5{left:2%}.checkpoint.cp2,.checkpoint.cp4{right:2%}.checkpoint-trigger{width:76px;height:76px;flex-basis:76px}.planet-nebula{width:112px;height:94px;flex-basis:112px}.checkpoint-card{width:calc(100% - 84px);padding:12px}.checkpoint-card h3{font-size:7px}.checkpoint-card p{font-size:16px}}
 @media(max-width:600px){.road-world.space-world{width:calc(100% - 20px);height:1780px;border-radius:14px}.checkpoint{width:48%;gap:5px}.checkpoint.cp1{top:6%}.checkpoint.cp2{top:24%}.checkpoint.cp3{top:43%}.checkpoint.cp4{top:62%}.checkpoint.cp5{top:81%}.checkpoint.cp1,.checkpoint.cp3,.checkpoint.cp5{left:1%}.checkpoint.cp2,.checkpoint.cp4{right:1%}.checkpoint-trigger{width:46px;height:46px;flex-basis:46px}.planet-nebula{width:76px;height:66px;flex-basis:76px}.checkpoint-card{width:calc(100% - 50px);padding:8px 7px;box-shadow:3px 3px 0 #05081788}.checkpoint-card small{font-size:4px;line-height:1.8}.checkpoint-card h3{font-size:6px;line-height:1.7;margin:5px 0}.checkpoint-card p{font-size:13px;line-height:1.2;margin-bottom:6px}.checkpoint-more{font-size:4px;padding:6px 5px}.pixel-ship{width:76px;height:72px}.riddle-input-row{flex-direction:column}.riddle-input-row .start-button{justify-content:center}}
+
+
+/* === UI REFINEMENT: centered game windows, balanced ship selection, no sideways scrolling === */
+html, body { max-width:100%; overflow-x:clip; }
+body:has(dialog[open]) { overflow:hidden; }
+dialog[open] { position:fixed; inset:0; margin:auto; transform:none; }
+.project-dialog,.info-dialog,.avatar-dialog,.riddle-dialog {
+  max-width:min(920px, calc(100vw - 32px)); max-height:min(88dvh, 820px);
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  border:2px solid #7789e8; border-radius:4px;
+  background:radial-gradient(ellipse at 50% 0%, #34427c 0, #151c3d 42%, #0b1026 100%);
+  box-shadow:0 0 0 5px #080b1a, 12px 12px 0 #4658a0, 0 0 65px #7e78ff35;
+  scrollbar-width:thin; scrollbar-color:#7f75cf #111832;
+}
+.project-dialog::backdrop,.info-dialog::backdrop,.avatar-dialog::backdrop,.riddle-dialog::backdrop { background:#030611e8; backdrop-filter:blur(8px); }
+.dialog-close { float:none; position:sticky; top:0; margin-left:auto; display:grid; place-items:center; z-index:8; box-shadow:3px 3px 0 #080b1a; }
+.character-picker-layout { grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr); gap:clamp(18px,3vw,34px); }
+.character-picker,.ship-picker { width:100%; min-width:0; overflow-x:hidden; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#7f75cf #111832; }
+.character-picker { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.ship-picker { grid-template-columns:repeat(4,minmax(0,1fr)); max-height:390px; }
+.character-option,.ship-option { min-width:0; width:100%; overflow:hidden; }
+.character-option-art,.ship-option-art { min-width:0; display:grid; place-items:center; width:100%; overflow:hidden; }
+.character-option img,.ship-option img { display:block; max-width:100%; object-fit:contain; object-position:center; margin:auto; }
+.ship-stage,.character-stage { width:100%; min-width:0; justify-self:stretch; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:22px; }
+.ship-preview { width:min(100%,300px); max-width:100%; margin-inline:auto; display:grid; place-items:center; overflow:visible; }
+.ship-preview img,.selected-ship { display:block; margin:0 auto; object-fit:contain; object-position:center; max-width:100%; }
+.riddle-dialog { width:min(620px,calc(100vw - 32px)); text-align:center; }
+.riddle-dialog .dialog-close { position:sticky; }
+.riddle-alien-title,.alien-glyphs { color:#d5c7ff; text-shadow:0 0 12px #a77cff, 3px 3px #55317b; letter-spacing:.12em; }
+.riddle-alien-title { font-size:clamp(24px,5vw,42px)!important; line-height:1.8!important; }
+.alien-glyphs { font-family:serif!important; font-size:clamp(20px,3vw,30px)!important; }
+.final-orbit .checkpoint-card { text-align:center; }
+.final-orbit .checkpoint-more { margin-inline:auto; }
+@media(max-width:900px) {
+ .character-picker-layout { grid-template-columns:1fr; }
+ .creator-stage { order:-1; min-height:250px; }
+ .ship-picker { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .ship-stage { min-height:240px; }
+}
+@media(max-width:600px) {
+ .project-dialog,.info-dialog,.avatar-dialog,.riddle-dialog { max-width:calc(100vw - 20px); max-height:90dvh; padding:20px 14px; }
+ .character-picker { grid-template-columns:repeat(3,minmax(0,1fr)); max-height:300px; }
+ .ship-picker { grid-template-columns:repeat(3,minmax(0,1fr)); max-height:310px; }
+ .ship-option { min-height:112px; }
+ .ship-option-art { height:64px; }
+ .ship-option img { width:100%; height:62px; }
+ .ship-stage { min-height:205px; padding:14px; }
+ .ship-preview { height:160px; }
+ .selected-ship { width:min(190px,75vw); height:150px; }
+ .character-picker-layout { gap:14px; }
+ .riddle-input-row { flex-direction:column; }
+}
