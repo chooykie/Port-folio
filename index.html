@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b1a">
+  <meta name="description" content="Leonie – ein interaktives Pixel-Art-Portfolio zwischen Design, digitalen Projekten und kreativen Experimenten.">
+  <title>THE CREATIVE QUEST — Leonie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="Zur Startseite">LC<span>_</span>QUEST</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#about">PLAYER</a><a href="#journey">JOURNEY</a><a href="#projects">MISSIONS</a><a href="#inventory">SKILLS</a>
+    </nav>
+    <div class="hud-actions">
+      <button class="player-hud" id="openAvatar" type="button" aria-label="Avatar anpassen">
+        <span class="mini-avatar avatar-mirror" id="avatarMini"></span>
+        <span class="hud-player"><small id="hudPlayerName">VISITOR</small><b>SCORE <strong id="scoreValue">0000</strong></b></span>
+      </button>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ SOUND: OFF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero screen" id="start">
+      <div class="hero-grid"></div>
+      <div class="hero-topline"><span>PLAYER 01</span><span>CREATIVE MODE: ON</span><span>GERMANY · 2026</span></div>
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO MY LITTLE UNIVERSE</p>
+        <h1>THE CREATIVE<br><span>QUEST</span><i>®</i></h1>
+        <p class="hero-sub">Ein Portfolio als kleines Arcade-Universum —<br>gebaut aus Ideen, Code & kreativer Neugier.</p>
+        <div class="hero-actions">
+          <button class="start-button" id="heroLoadoutButton" type="button"><span>✦</span> CHOOSE YOUR PILOT &amp; SHIP <b>↘</b></button>
+          <a class="ghost-button" href="#journey">ENTER UNIVERSE <b>↓</b></a>
+        </div>
+        <p class="press-start">↓ SCROLL TO EXPLORE · NO CONTROLLER NEEDED</p>
+      </div>
+      <div class="pixel-sun" aria-hidden="true"></div><div class="pixel-planet" aria-hidden="true">✦</div>
+      <div class="avatar-launchpad"><span class="launchpad-label">YOUR PLAYER</span><div class="avatar-mirror hero-avatar" id="heroAvatar" aria-label="Dein ausgewählter Pixel-Charakter"></div><span class="launchpad-shadow"></span></div>
+      <button class="secret-object secret-hero" data-secret="launch" type="button" aria-label="Geheimes Objekt im Startbereich">✦</button>
+      <div class="hero-bottom"><span>HP <b>100%</b></span><span>CREATIVITY <b>∞</b></span><span>SECRETS <b id="secretCount">0/6</b></span></div>
+      <div class="floating-hint">TIP: TRY CLICKING THINGS ✦</div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-kicker">LEVEL 01 <span>— MEET THE PLAYER</span></div>
+      <div class="about-layout">
+        <div>
+          <p class="tiny-label">CHARACTER PROFILE / 001</p><h2>Hi, I'm<br><span class="gradient-text">Leonie.</span></h2>
+          <p class="intro-copy">Ich mag es, Ideen in Dinge zu verwandeln, die man sehen, benutzen und erleben kann.</p>
+          <p class="body-copy">Mich begeistert die Verbindung aus Gestaltung, digitalen Medien und handgemachten Experimenten. Ich probiere gerne unterschiedliche Stile aus, entwickle eigene Konzepte und gebe ihnen eine visuelle Form – digital, analog und manchmal irgendwo dazwischen.</p>
+          <a class="text-link" href="#contact">LET'S CONNECT <span>↗</span></a>
+        </div>
+        <div class="profile-card">
+          <div class="card-bar"><span>PLAYER.EXE</span><span>□ ×</span></div>
+          <div class="avatar-slot"><div class="avatar-mirror profile-avatar" id="profileAvatar"></div></div>
+          <div class="profile-name"><span id="profileName">LEONIE</span> <small>PLAYER 01</small></div>
+          <div class="stat"><label>CREATIVITY</label><div><i style="width:92%"></i></div><b>✦</b></div>
+          <div class="stat"><label>CURIOSITY</label><div><i style="width:98%"></i></div><b>✦</b></div>
+          <div class="stat"><label>PIXEL ENERGY</label><div><i style="width:85%"></i></div><b>✦</b></div>
+          <p class="profile-note">SPECIAL SKILL: MAKING IDEAS REAL ✦</p>
+        </div>
+      </div>
+      <button class="secret-object section-secret" data-secret="profile" type="button" aria-label="Geheimes Objekt im Spielerprofil">◆</button>
+      <div class="ticker"><span>DESIGN THINKING ✳ VISUAL STORYTELLING ✳ DIGITAL WORLDS ✳ HANDMADE THINGS ✳ DESIGN THINKING ✳</span></div>
+    </section>
+
+    <section class="journey-section" id="journey">
+      <div class="section journey-intro">
+        <div class="section-kicker">LEVEL 02 <span>— PLAYER HISTORY</span></div>
+        <p class="tiny-label">STAR MAP / LIFE ROAD</p><h2>My journey<br><span class="gradient-text">so far.</span></h2>
+        <p class="body-copy narrow">Jede Station ist ein eigener Planet. Scrolle weiter und begleite mein kleines Raumschiff durch Ausbildung, Erfahrungen und die nächste kreative Umlaufbahn.</p>
+        <div class="road-legend"><span class="ship-legend">◈</span> SCROLL TO PILOT <span class="legend-line"></span> PLANETS UNLOCKED</div>
+      </div>
+      <div class="road-world space-world" id="roadWorld">
+        <div class="space-stars stars-a" aria-hidden="true"></div><div class="space-stars stars-b" aria-hidden="true"></div><div class="interactive-stars" id="interactiveStars" aria-label="Anklickbare Sterne"></div>
+        <div class="space-decor decor-a">✦<br>·　✧</div><div class="space-decor decor-b">◌　✦<br>　·</div><div class="space-decor decor-c">✧<br>·　✦</div><div class="space-decor decor-d">✦　·<br>　◌</div>
+        <svg class="road-svg space-svg" viewBox="0 0 1000 1550" preserveAspectRatio="none" aria-hidden="true"><path class="space-route-glow" d="M500 0 C500 150 760 170 730 330 S260 480 300 650 S780 800 700 980 S250 1150 340 1320 S600 1450 520 1550"/><path class="road-line space-route" d="M500 0 C500 150 760 170 730 330 S260 480 300 650 S780 800 700 980 S250 1150 340 1320 S600 1450 520 1550"/></svg>
+        <div class="pixel-ship" id="pixelCar" aria-label="Dein ausgewähltes Raumschiff auf der Lebenslaufkarte"></div>
+        <article class="checkpoint cp1" data-checkpoint="1"><button class="pin planet planet-pink checkpoint-trigger" data-detail="beginning" type="button" aria-label="Log Erste kreative Wege öffnen"><img class="planet-sprite" src="assets/images/planets/sun.png" alt="Sonnenplanet"></button><div class="checkpoint-card"><small>THE BEGINNING</small><h3>Erste kreative Wege</h3><p>Gestaltung entdecken · Ideen sichtbar machen</p><button class="checkpoint-more" data-detail="beginning" type="button">OPEN LOG +</button></div></article>
+        <article class="checkpoint cp2 right" data-checkpoint="2"><button class="pin planet planet-cyan checkpoint-trigger" data-detail="digital" type="button" aria-label="Log Web und Gestaltung öffnen"><img class="planet-sprite" src="assets/images/planets/earth.png" alt="Erde"></button><div class="checkpoint-card"><small>DIGITAL SKILLS</small><h3>Web & Gestaltung</h3><p>Websites · Frontend · digitale Inhalte</p><button class="checkpoint-more" data-detail="digital" type="button">OPEN LOG +</button></div></article>
+        <article class="checkpoint cp3" data-checkpoint="3"><button class="pin planet planet-purple checkpoint-trigger" data-detail="apprenticeship" type="button" aria-label="Log Fachinformatik öffnen"><img class="planet-sprite" src="assets/images/planets/ringed.png" alt="Ringplanet"></button><div class="checkpoint-card"><small>2023–2025</small><h3>Fachinformatik</h3><p>Anwendungsentwicklung · Agenturpraxis</p><button class="checkpoint-more" data-detail="apprenticeship" type="button">OPEN LOG +</button></div></article>
+        <article class="checkpoint cp4 right" data-checkpoint="4"><button class="pin planet planet-green checkpoint-trigger" data-detail="school" type="button" aria-label="Log Technische Physik öffnen"><img class="planet-sprite" src="assets/images/planets/blue.png" alt="Blauer Planet"></button><div class="checkpoint-card"><small>2026–2027</small><h3>Technische Physik</h3><p>Fachhochschulreife · aktuelles Kapitel</p><button class="checkpoint-more" data-detail="school" type="button">OPEN LOG +</button></div></article>
+        <article class="checkpoint cp5" data-checkpoint="5"><button class="pin planet planet-gold checkpoint-trigger" data-detail="next" type="button" aria-label="Log Duales Studium Mediendesign öffnen"><img class="planet-sprite" src="assets/images/planets/ice.png" alt="Eisplanet"></button><div class="checkpoint-card final-checkpoint"><small>NEXT ORBIT</small><h3>Duales Studium Mediendesign</h3><p>Gestaltung · Medien · nächste Umlaufbahn</p><button class="checkpoint-more" data-detail="next" type="button">OPEN LOG +</button></div></article>
+      </div>
+      <button class="secret-object journey-secret" data-secret="orbit" type="button" aria-label="Geheimes Objekt in der Sternenkarte">✹</button>
+      <div class="journey-foot"><span>⌁</span> YOUR STORY IS STILL IN PROGRESS. <span>✦</span></div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="section-kicker">LEVEL 03 <span>— SELECT YOUR MISSION</span></div>
+      <div class="section-heading"><div><p class="tiny-label">QUEST LOG / ALL PROJECTS</p><h2>Choose your<br><span class="gradient-text">adventure.</span></h2></div><p class="heading-note">Jedes Projekt hat seine eigene Welt.<br>Klicke auf eine Karte, um die Mission zu öffnen.</p></div>
+      <div class="filter-row" id="filters"><button class="filter active" data-filter="all" type="button">ALL QUESTS ✦</button><button class="filter" data-filter="digital" type="button">DIGITAL</button><button class="filter" data-filter="graphic" type="button">GRAPHIC</button><button class="filter" data-filter="art" type="button">CREATIVE ARTS</button><button class="filter" data-filter="3d" type="button">3D / EXPERIMENTS</button></div>
+      <div class="project-grid" id="projectGrid"></div><p class="empty-note" id="emptyNote" hidden>No quests in this category yet.</p>
+      <button class="secret-object section-secret project-secret" data-secret="missions" type="button" aria-label="Geheimes Objekt bei den Missionen">✦</button>
+    </section>
+
+    <section class="section skills-section" id="inventory">
+      <div class="section-kicker">LEVEL 04 <span>— MY INVENTORY</span></div><p class="tiny-label">ITEM COLLECTION / CLICK TO INSPECT</p><h2>Tools & <span class="gradient-text">power-ups.</span></h2><p class="body-copy narrow">Ein paar Werkzeuge und Fähigkeiten, mit denen ich bereits gearbeitet habe. Klicke auf ein Item für mehr Informationen.</p>
+      <div class="inventory"><button class="inventory-item" data-skill="design" type="button"><span class="item-icon">✎</span><span><b>DESIGN & VISUALS</b><small>Layout · Typografie · visuelle Konzepte</small></span><span class="item-tag">EQUIPPED ↗</span></button><button class="inventory-item" data-skill="web" type="button"><span class="item-icon">⌘</span><span><b>WEB & DIGITAL</b><small>HTML · CSS · JavaScript · WordPress · TYPO3</small></span><span class="item-tag">EQUIPPED ↗</span></button><button class="inventory-item" data-skill="three" type="button"><span class="item-icon">◇</span><span><b>3D & EXPERIMENTS</b><small>Blender · Three.js · digitale Experimente</small></span><span class="item-tag">EQUIPPED ↗</span></button><button class="inventory-item" data-skill="making" type="button"><span class="item-icon">✿</span><span><b>MAKING THINGS</b><small>Mixed Media · Textil · Handmade</small></span><span class="item-tag">EQUIPPED ↗</span></button><button class="inventory-item" data-skill="code" type="button"><span class="item-icon">{ }</span><span><b>DEVELOPMENT</b><small>PHP · Python · Git · APIs</small></span><span class="item-tag">EQUIPPED ↗</span></button></div>
+      <p class="disclaimer">Die Items zeigen Themen und Werkzeuge, mit denen ich gearbeitet habe – keine offiziellen Kompetenzbewertungen.</p>
+      <button class="secret-object section-secret skill-secret" data-secret="inventory" type="button" aria-label="Geheimes Objekt im Inventar">⬡</button>
+    </section>
+
+    <section class="section achievements-section"><div class="section-kicker">BONUS LEVEL <span>— ACHIEVEMENTS</span></div><h2>Little wins<span class="gradient-text">.</span></h2><div class="achievement-grid"><div class="achievement"><span>🏆</span><b>IDEA MAKER</b><small>Eigene Projektideen entwickeln</small></div><div class="achievement"><span>🧩</span><b>PROBLEM SOLVER</b><small>Technik und Gestaltung verbinden</small></div><div class="achievement"><span>🧶</span><b>MAKER MODE</b><small>Ideen auch analog umsetzen</small></div><div class="achievement locked" id="secretAchievement"><span>🔒</span><b>SECRET LEVEL</b><small>Find the hidden pixels!</small></div></div></section>
+
+    <section class="contact-section" id="contact"><div class="contact-stars">✦　✧　✦</div><p class="tiny-label">FINAL LEVEL / ENDLESS POSSIBILITIES</p><h2>Have a quest<br>for me<span>?</span></h2><p>Danke, dass du meine kleine Welt besucht hast.</p><a class="start-button" href="mailto:DEINE-EMAIL@BEISPIEL.DE">SAY HELLO <b>↗</b></a><div class="contact-links"><a href="mailto:DEINE-EMAIL@BEISPIEL.DE">EMAIL</a><a href="assets/lebenslauf.pdf">CV / PDF</a><a href="#start">BACK TO TOP ↑</a></div><button class="secret-object contact-secret" data-secret="contact" type="button" aria-label="Geheimes Objekt im Kontaktbereich">✧</button><footer>© 2026 LEONIE · MADE WITH CURIOSITY & TOO MANY OPEN TABS.</footer></section>
+  </main>
+
+  <dialog class="avatar-dialog" id="avatarDialog"><button class="dialog-close" id="avatarClose" type="button" aria-label="Schließen">×</button><div class="character-picker-layout"><div><p class="tiny-label">PLAYER SELECT / CHOOSE YOUR PILOT</p><h2>Choose your<br><span class="gradient-text">character.</span></h2><p class="creator-copy">Wähle einen fertigen Pixel-Charakter aus der Crew. Dein Favorit begleitet dich durch die komplette Creative Quest.</p><div class="character-picker" id="characterPicker"></div><button class="start-button save-avatar" id="saveAvatar" type="button"><span>▶</span> SELECT PILOT <b>↗</b></button><button class="dialog-switch" id="openShipFromAvatar" type="button">NEXT: CHOOSE YOUR SHIP ↗</button></div><div class="creator-stage character-stage"><span class="stage-label">SELECTED PILOT</span><div class="avatar-mirror creator-avatar" id="creatorPreview"></div><p>READY FOR LAUNCH, <b id="previewName">ASTRO</b>?</p></div></div></dialog>
+  <dialog class="avatar-dialog ship-dialog" id="shipDialog"><button class="dialog-close" id="shipClose" type="button" aria-label="Schließen">×</button><div class="character-picker-layout"><div><p class="tiny-label">SHIP SELECT / CHOOSE YOUR RIDE</p><h2>Choose your<br><span class="gradient-text">spaceship.</span></h2><p class="creator-copy">Wähle dein Raumschiff für die Reise durch Leonies kreative Umlaufbahn.</p><div class="ship-picker" id="shipPicker"></div><button class="start-button save-avatar" id="saveShip" type="button"><span>▶</span> SELECT SHIP <b>↗</b></button></div><div class="creator-stage ship-stage"><span class="stage-label">SELECTED SHIP</span><div class="ship-preview" id="shipPreview"></div><p>READY TO PILOT, <b id="previewShipName">PINK SCOUT</b>?</p></div></div></dialog>
+  <dialog class="project-dialog" id="projectDialog"><button class="dialog-close" id="dialogClose" type="button" aria-label="Schließen">×</button><div id="dialogContent"></div></dialog>
+  <dialog class="info-dialog" id="infoDialog"><button class="dialog-close" id="infoClose" type="button" aria-label="Schließen">×</button><p class="tiny-label" id="infoEyebrow">PLAYER LOG</p><h2 id="infoTitle"></h2><p id="infoText"></p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">SECRET FOUND! +25 SCORE ✦</div>
+  <button class="pixel-star" id="secretStar" type="button" aria-label="Geheimer Stern">✦</button>
+  <script src="projects.js"></script><script src="script.js"></script>
+</body>
+</html>
