@@ -176,7 +176,38 @@ const journeyDetails = {
   school: ['PLANET 04 · 2026–2027', '1BKFH Technische Physik', 'Aktuell besuchst du das Einjährige Berufskolleg zum Erwerb der Fachhochschulreife mit Schwerpunkt Technische Physik an der Steinbeis-Schule.'],
   next: ['NEXT ORBIT', 'Duales Studium Mediendesign', 'Dein angestrebtes nächstes Kapitel: Gestaltung, digitale Medien und kreative Konzepte in einem dualen Studium weiterentwickeln.']
 };
+
+const riddleDialog = document.getElementById('riddleDialog');
+const riddleForm = document.getElementById('riddleForm');
+const riddleAnswer = document.getElementById('riddleAnswer');
+const riddleFeedback = document.getElementById('riddleFeedback');
+const riddleUnlocked = document.getElementById('riddleUnlocked');
+function openNextOrbit() {
+  const orbitUnlocked = storage.get('creativeQuestNextOrbit', false) === true;
+  riddleUnlocked.hidden = !orbitUnlocked;
+  riddleForm.hidden = orbitUnlocked;
+  riddleFeedback.textContent = 'WAITING FOR INPUT...';
+  riddleAnswer.value = '';
+  riddleDialog.showModal();
+}
+document.querySelectorAll('[data-detail="next"]').forEach(button => button.addEventListener('click', event => {
+  event.preventDefault(); openNextOrbit();
+}));
+document.getElementById('riddleClose').addEventListener('click', () => riddleDialog.close());
+riddleDialog.addEventListener('click', event => { if (event.target === riddleDialog) riddleDialog.close(); });
+riddleForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = riddleAnswer.value.trim().toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g, '');
+  if (answer === 'MUT') {
+    storage.set('creativeQuestNextOrbit', true);
+    riddleForm.hidden = true; riddleUnlocked.hidden = false;
+    riddleFeedback.textContent = 'SIGNAL VERIFIED.';
+    document.querySelector('.final-orbit').classList.add('reached', 'orbit-unlocked');
+    award(25, 'NEXT ORBIT UNLOCKED!');
+  } else { riddleFeedback.textContent = 'SIGNAL NOT RECOGNIZED. TRY AGAIN.'; riddleAnswer.focus(); }
+});
 document.querySelectorAll('.checkpoint-more').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.detail === 'next') return;
   const detail = journeyDetails[button.dataset.detail];
   if (!detail) return;
   document.getElementById('infoEyebrow').textContent = detail[0];
@@ -185,6 +216,7 @@ document.querySelectorAll('.checkpoint-more').forEach(button => button.addEventL
   infoDialog.showModal();
 }));
 document.querySelectorAll('.checkpoint-trigger').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.detail === 'next') return;
   const detail = journeyDetails[button.dataset.detail];
   if (!detail) return;
   document.getElementById('infoEyebrow').textContent = detail[0];
@@ -222,9 +254,13 @@ function positionShip() {
   const end = -rect.height * 0.18;
   const progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height + start + end)));
   if (!pathLength) pathLength = roadPath.getTotalLength();
-  const point = roadPath.getPointAtLength(pathLength * progress);
+  const distance = pathLength * progress;
+  const point = roadPath.getPointAtLength(distance);
+  const ahead = roadPath.getPointAtLength(Math.min(pathLength, distance + 3));
+  const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
   ship.style.left = `${point.x / 1000 * road.clientWidth}px`;
   ship.style.top = `${point.y / 1550 * road.clientHeight}px`;
+  ship.style.setProperty('--ship-angle', `${angle + 90}deg`);
   document.querySelectorAll('.checkpoint').forEach((checkpoint, index) => checkpoint.classList.toggle('reached', progress > [0.08, 0.27, 0.46, 0.65, 0.84][index]));
 }
 let scrollFrame;
